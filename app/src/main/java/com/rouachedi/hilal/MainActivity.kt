@@ -2,12 +2,15 @@ package com.rouachedi.hilal
 
 import android.Manifest
 import android.app.AlarmManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -190,6 +193,29 @@ fun HilalApp() {
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item { Header(h, today) }
+
+            item {
+                Button(
+                    onClick = {
+                        val widgetManager = AppWidgetManager.getInstance(ctx)
+                        val accepted = widgetManager.requestPinAppWidget(
+                            ComponentName(ctx, HijriWidget::class.java),
+                            null,
+                            null
+                        )
+                        if (!accepted) {
+                            Toast.makeText(
+                                ctx,
+                                "This launcher doesn't support adding widgets automatically.",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    T("Add Widget to Home Screen", 14, Paper)
+                }
+            }
 
             // ---------- ترقّب الهلال ----------
             item {
