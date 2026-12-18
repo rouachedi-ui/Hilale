@@ -12,7 +12,6 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 
 class HijriWidget : AppWidgetProvider() {
@@ -105,8 +104,6 @@ class HijriWidget : AppWidgetProvider() {
             v.setChronometerCountDown(R.id.w_cd, true)
             v.setChronometer(R.id.w_cd, SystemClock.elapsedRealtime() + remain, null, true)
 
-            v.setTextViewText(R.id.w_note, "${Azkar.line(now, times)}  •  ${noteLine(p, today, h)}")
-            v.setBoolean(R.id.w_note, "setSelected", true)
             v.setOnClickPendingIntent(
                 R.id.w_root,
                 PendingIntent.getActivity(
@@ -115,16 +112,6 @@ class HijriWidget : AppWidgetProvider() {
                 )
             )
             return v
-        }
-
-        private fun noteLine(p: Prefs, today: LocalDate, h: HDate): String {
-            val s = StringBuilder()
-            if (h.day == 29) s.append("✦ الليلة ترقّب هلال ${Hijri.nextMonthName(h)} — ")
-            else Occasions.on(h).firstOrNull { it.kind != Kind.WHITE }?.let { s.append("✦ اليوم: ${it.title} — ") }
-            Occasions.nextNotable(today, p.offset)?.let {
-                s.append("القادم: ${it.occ.title} · بعد ${ChronoUnit.DAYS.between(today, it.date)} يوم")
-            }
-            return s.toString()
         }
     }
 }

@@ -162,21 +162,4 @@
             android:layout_weight="1" android:ellipsize="end" android:fontFamily="serif" android:gravity="end"
             android:maxLines="1" android:textColor="#E6FFFFFF" android:textDirection="rtl" android:textSize="12sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/w_note"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="serif"
-        android:gravity="start"
-        android:singleLine="true"
-        android:ellipsize="marquee"
-        android:marqueeRepeatLimit="marquee_forever"
-        android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:layoutDirection="ltr"
-        android:textDirection="ltr"
-        android:textColor="#F3D58A"
-        android:textSize="12sp" />
 </LinearLayout>
