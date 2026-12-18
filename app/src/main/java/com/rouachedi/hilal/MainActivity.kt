@@ -2,6 +2,8 @@ package com.rouachedi.hilal
 
 import android.Manifest
 import android.app.AlarmManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -182,6 +184,7 @@ fun HilalApp() {
     }
     val am = ctx.getSystemService(AlarmManager::class.java)
     val needExact = Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()
+    val appWidgetManager = AppWidgetManager.getInstance(ctx)
 
     Box(Modifier.fillMaxSize().background(Paper).zellige(Gold.copy(alpha = 0.16f), 56f)) {
         LazyColumn(
@@ -190,6 +193,28 @@ fun HilalApp() {
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item { Header(h, today) }
+
+            item {
+                Button(
+                    onClick = {
+                        val supported = appWidgetManager.requestPinAppWidget(
+                            ComponentName(ctx, HijriWidget::class.java),
+                            null,
+                            null
+                        )
+                        if (!supported) {
+                            android.widget.Toast.makeText(
+                                ctx,
+                                "المشغّل لا يدعم إضافة الويدجت مباشرةً",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    T("Add Widget to Home Screen", 14, Paper)
+                }
+            }
 
             // ---------- ترقّب الهلال ----------
             item {
